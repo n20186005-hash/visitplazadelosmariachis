@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import { useTranslations, useLocale, useMessages } from 'next-intl';
 import type { Metadata } from 'next';
+import { officialForecast } from '@/lib/official-forecast';
 import { buildAlternates } from '@/lib/alternates';
 
 export async function generateMetadata({
@@ -45,6 +46,7 @@ function PrivacyContent() {
         <div className="w-12 h-0.5 mb-10" style={{ background: 'var(--accent)' }} />
 
         <div className="space-y-8">
+          <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{officialForecast[locale].note}</p>
           {sections.map((section, i) => (
             <div key={i}>
               <h2 className="font-display text-xl font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>
